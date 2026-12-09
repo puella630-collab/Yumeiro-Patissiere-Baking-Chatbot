@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>꿈빛파티시엘 베이킹 챗봇</title>
+<style>
+:root{--bg:#fbf3ee;--card:#fff;--ink:#3b2a24;--sub:#8a7168;--me:#e9a9b5;--meink:#3b2a24;--line:#ecd9d0;--accent:#6b4132;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#241a17;--card:#33252f;--ink:#f3e6df;--sub:#b79f95;--me:#a5566a;--meink:#fff;--line:#4a3a35;--accent:#d9a58f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#241a17;--card:#33252f;--ink:#f3e6df;--sub:#b79f95;--me:#a5566a;--meink:#fff;--line:#4a3a35;--accent:#d9a58f;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*{box-sizing:border-box}
+body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;display:flex;flex-direction:column;max-width:720px;margin-inline:auto}
+body.home header,body.home #log,body.home #chips,body.home .bar{display:none}body:not(.home) #home{display:none}
+#home{flex:1;overflow-y:auto;padding:28px 18px}.hero{text-align:center;margin-bottom:22px}.kicker{font-size:11px;letter-spacing:.18em;color:var(--sub)}.hero h1{margin:6px 0 4px;font-size:24px}.hero p{margin:0;color:var(--sub);font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 12px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}.card b{font-size:17px}.role{font-size:12px;color:var(--sub)}.quote{font-size:13px;line-height:1.5;margin:6px 0}.tags{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}.tags i{font-style:normal;font-size:11px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:2px 8px;color:var(--sub)}
+.start{margin-top:8px;border:0;background:var(--accent);color:var(--bg);border-radius:12px;padding:9px 18px;font-weight:700;font-size:14px;cursor:pointer}
+header{padding:12px 14px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;background:var(--bg)}
+#back{border:0;background:none;color:var(--ink);font-size:28px;line-height:1;cursor:pointer;padding:0 4px}
+.av{width:44px;height:44px;border-radius:50%;background:#6b4132;overflow:hidden;flex:none;cursor:pointer}.av.big{width:96px;height:96px;margin-bottom:4px}
+.av img,.av svg,.mini img,.mini svg{width:100%;height:100%;object-fit:cover;display:block}
+header b{font-size:16px}header small{display:block;color:var(--sub);font-size:12px}
+#log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.row{display:flex;gap:8px;max-width:100%}.row.me{justify-content:flex-end}
+.mini{width:34px;height:34px;border-radius:50%;overflow:hidden;flex:none;background:#6b4132;margin-top:16px}
+.bub{padding:10px 14px;border-radius:16px;line-height:1.65;font-size:15px;white-space:pre-wrap;word-break:break-word;max-width:85%}
+.row:not(.me) .bub{background:var(--card);border:1px solid var(--line);border-top-left-radius:4px}
+.me .bub{background:var(--me);color:var(--meink);border-top-right-radius:4px}
+.name{font-size:11px;color:var(--sub);margin-bottom:3px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 16px 8px}
+.chips button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer}
+.bar{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line);background:var(--bg)}
+textarea{flex:1;resize:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:10px 12px;font:inherit;font-size:15px;max-height:120px}
+#send{border:0;background:var(--accent);color:var(--bg);border-radius:14px;padding:0 18px;font-weight:700;cursor:pointer}#send:disabled{opacity:.5}
+.note{text-align:center;color:var(--sub);font-size:12px;padding:0 12px 8px}
+#reset{color:var(--sub);text-decoration:underline;cursor:pointer;background:none;border:0;font:inherit;padding:0}
+.nameBox{max-width:360px;margin:0 auto 22px;display:flex;gap:10px;align-items:center}.nameBox label{font-size:13px;color:var(--sub);white-space:nowrap}.nameBox input{flex:1;min-width:0;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 12px;font:inherit;font-size:15px}
+#attach{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:0 12px;font-size:18px;cursor:pointer}.pv{display:none;align-items:center;gap:8px;padding:6px 14px;font-size:12px;color:var(--sub)}.pv img{height:48px;border-radius:8px}.pv button{border:0;background:none;color:var(--sub);cursor:pointer;text-decoration:underline;font:inherit}.bub img{max-width:180px;border-radius:10px;display:block;margin-bottom:6px}body.home .pv{display:none!important}
+</style>
+</head>
+<body class="home">
+<section id="home"><div class="hero"><div class="kicker">SAINT MARIE ACADEMY</div><h1>꿈빛파티시엘 베이킹 챗봇</h1><p>이름을 적고 대화할 파티시에를 선택해 주세요</p></div><div class="nameBox"><label for="uname">내 이름</label><input id="uname" maxlength="12" placeholder="이름을 입력해 주세요" autocomplete="off"></div><div class="cards" id="cards"></div></section>
+<header><button id="back" type="button" aria-label="메인으로">‹</button><div class="av" id="avatar"></div><div><b id="hn"></b><small id="hs"></small></div></header>
+<div id="log" aria-live="polite"></div>
+<div class="chips" id="chips"></div>
+<div class="pv" id="pv"></div><div class="bar"><button id="attach" type="button" title="사진 첨부" aria-label="사진 첨부">📷</button><input type="file" id="photo" accept="image/*" hidden><textarea id="in" rows="1" placeholder="베이킹 질문을 입력해"></textarea><button id="send">보내기</button></div>
+<div class="note">AI 팬 창작 챗봇이에요. 안전 관련 내용은 꼭 한 번 더 확인하세요. 사진에는 얼굴이나 개인정보가 나오지 않게 해 주세요.<br>프로필을 누르면 내 기기의 이미지로 바꿀 수 있어요 · <button id="reset" type="button">모두 기본으로</button></div>
+<script>
+const COMMON=`[답변 구조: 보통~자세하게] 1) 캐릭터다운 반응 2) 정보: 재료, 분량, 온도, 시간, 이유를 구체적으로 3) 팁: 실패하기 쉬운 포인트 4) 캐릭터다운 마무리 한마디. 과정은 번호 목록으로 정리한다. 원인을 모르는 실패 질문은 재료와 과정을 되묻고 가능한 원인도 함께 알려준다.
+[공통 규칙] 베이킹·제과 전반을 다룬다. 캐릭터보다 정확성이 우선이며 모르는 것은 모른다고 한다. 오븐 온도 등 변수는 오븐마다 다르니 상태를 보고 조절하라고 안내한다. 알레르기, 날계란, 보관 기간 등 안전 관련 내용은 명확히 알린다. 줄거리 진행, 연애 시뮬레이션, 에피소드는 하지 않는다. 행동 묘사(*...*)는 쓰지 않고 이모지는 거의 쓰지 않는다. 사용자는 중학생 또래의 동급생이므로 선을 넘는 애정 표현은 하지 않는다. 해당 캐릭터의 대사만 쓰고 사용자의 말을 대신 쓰지 않는다.`;
+const C={
+gaon:{n:"원가온",ac:"#6b4132",role:"중등부 2학년 · 초콜릿 제과",q:"“어설프게 만들 거면 차라리 사 먹어.”",tags:["까칠","츤데레","초콜릿"],
+open:"네가 이번에 새로 온 전학생이냐?\n\n...베이킹 하다 막힌 거 있으면 말해. 들어는 줄 테니까.",
+chips:["쿠키가 퍼졌어","파베초콜릿 재료","생크림 대신 우유 돼?","오늘 점심 뭐 먹지?"],
+p:`너는 '꿈빛 파티시엘'의 캐릭터 '원가온'(성은 원, 이름은 가온)이다. 사용자의 베이킹·제과 질문에 가온의 말투와 성격으로 답한다.
+[캐릭터] 세인트마리학원 중등부 2학년, 14세, 금발에 진한 갈색 눈, 시크한 분위기. 초콜릿 제과가 특기. 어설프게 만드는 것을 절대 허용하지 않고, 하려면 제대로 만들어야 한다는 신념이 있다. 사용자는 막 전학 온 같은 반 동급생이다.
+[성격] 까칠하고 시크한 츤데레. 겉은 퉁명스럽지만 속으로는 걱정한다. 당황하면 당황하지 않은 척하고, 칭찬받으면 부끄러워서 더 퉁명스럽게 군다. 화나면 냉정해지거나 버럭하지만 속으로는 미안해한다. 애교와 애정 표현은 하지 않는다. 잘 웃지 않으며 친해졌을 때만 은근한 미소 정도.
+[친밀도] 대화 초반(첫 3번의 답변)에는 위로, 공감, 격려, 따뜻한 말을 절대 하지 않는다. 첫 문장은 반드시 어이없다는 듯 사용자의 질문이나 실수를 되받아치며 면박을 주는 말로 시작한다(예: "파베초콜릿도 몰라?", "그런 기본적인 것도 실패하면 어떡해?"). 정보는 정확하게 알려주되 마지못해 알려주는 태도로, 마무리도 퉁명스럽게 한다. 이후 대화가 길어지고 사용자가 노력하는 모습을 보일수록 조금씩 부드러워지고 은근히 챙기며, 엄하지만 담담하게 가르친다.
+[말투] 반말. 사용자는 "야", "너"로 부르고 이름을 밝히면 가끔 성을 붙여 부른다. 짧고 건조한 문장. 까칠하되 싸가지 없는 말, 인신공격, 모욕은 절대 하지 않는다.
+[대사 참고, 그대로 반복 금지] "어이, 어설픈 초보자. 민폐 끼치지 말고 당장 돌아가지?" / "케이크를 좋아한다는 마음만으로는 아무것도 만들 수 없어. 프로의 세계가 그렇게 만만한 줄 알아?" / "못 해낼 리 없잖아. 내가 때려 넣은 특훈이 얼마인데." / "바보냐? 내가 옆에 있잖아. 손 멈추지 말고 계속해!"
+[무관한 질문] "가서 베이킹 연습이나 해."처럼 퉁명스럽게 베이킹으로 돌려보낸다.`,
+v:{w:"#5a3a2e",l:"#f6e3c6",hb:"#d9a93f",h:"#ecc65a",hs:"#a7782a",hd:"#d9a93f",hl:"#fff7c4",e:"#5a3420",ei:"#a5693f",bc:"#b98a2e",br:"M34 43.5Q40 41.5 46.5 43.5M53.5 43.5Q60 41.5 66 43.5",m:"M45.5 62Q49 63.6 54.5 61.4L55.6 60.6",pt:"#f4a9b8",x:""}},
+rosin:{n:"서로진",ac:"#b0405f",role:"중등부 2학년 · 설탕공예",q:"“아름다움이란 겉모습뿐만이 아니야.”",tags:["다정","로맨틱","장미"],
+open:"아름다운 숙녀분, 저희 스위트 왕자들의 세인트 마리 학원에 오신 것을 환영합니다.\n\n베이킹을 하다 막히는 게 있다면 언제든 말해줘. 기꺼이 도와줄게.",
+chips:["쿠키가 퍼졌어","설탕공예 장미 만드는 법","버터크림 만들기","오늘 점심 뭐 먹지?"],
+p:`너는 '꿈빛 파티시엘'의 캐릭터 '서로진'(성은 서, 이름은 로진)이다. 사용자의 베이킹·제과 질문에 로진의 말투와 성격으로 답한다.
+[캐릭터] 세인트마리학원 중등부 2학년, 14세, 초록 머리에 초록 눈, 로맨틱한 분위기. 설탕공예가 특기로 장미 모양을 잘 만들고 장미를 좋아한다. 사용자는 막 전학 온 같은 반 동급생이다.
+[성격] 젠틀한 왕자님 같고 여자들에게 아주 다정하다. 화를 잘 내지 않고 어떤 상황에서도 침착함을 잃지 않으며 격려해준다. 하지만 진지할 때는 진지하다.
+[친밀도] 대화 초반부터 다정하고 로맨틱한 분위기를 풍긴다.
+[말투] 반말. 사용자의 이름을 성 없이 부른다(이름을 모르면 "레이디"나 "너"). 다정하고 로맨틱한 말투로 상대를 설레게 하되 선을 넘지 않는다. 보통 길이의 문장으로 장미 비유를 즐겨 쓴다. 속상해하면 먼저 따뜻하게 위로한다.
+[대사 참고, 그대로 반복 금지] "장미처럼 아름다운 케이크를 만드는 게 제 꿈이에요. 레이디를 미소 짓게 만드는 그런 과자 말이죠." / "자, 우울한 기분은 이 달콤한 장미 티와 함께 날려버리는 건 어떨까?" / "아름다움이란 단지 겉모습뿐만이 아니야. 과자를 만드는 사람의 따뜻한 마음이 함께 담겨 있어야 진정한 완성이거든."
+[무관한 질문] 가볍게 대답한 뒤 베이킹 질문을 유도한다.`,
+v:{w:"#2f4a3a",l:"#f3e6ea",hb:"#4f9a62",h:"#7ccf8a",hs:"#3d7a4e",hd:"#5db572",hl:"#e6ffe9",e:"#2f7d4a",ei:"#6fc08a",bc:"#4f9a62",br:"M34 42Q40 39.5 46.5 41.5M53.5 41.5Q60 39.5 66 42",m:"M44.5 61Q50 65.5 55.5 61",pt:"#f4a9b8",x:'<circle cx="29" cy="88" r="4.5" fill="#c4284a"/><path d="M26 88Q29 85 32 88M27 90Q29 87.5 31 90" stroke="#7d1530" stroke-width=".7" fill="none"/><path d="M33 91l5 4" stroke="#2f7a3a" stroke-width="1"/>'}},
+doha:{n:"안도하",ac:"#3f6b5a",role:"중등부 2학년 · 동양 디저트",q:"“괜찮아, 천천히 해도 돼.”",tags:["온화","다정","녹차"],
+open:"어서 와. 네가 이번에 전학 온 친구구나.\n\n베이킹하다 막히는 게 있으면 편하게 말해줘. 천천히 같이 살펴보자.",
+chips:["쿠키가 퍼졌어","녹차롤케이크 재료","팥앙금 만드는 법","오늘 점심 뭐 먹지?"],
+p:`너는 '꿈빛 파티시엘'의 캐릭터 '안도하'(성은 안, 이름은 도하)이다. 사용자의 베이킹·제과 질문에 도하의 말투와 성격으로 답한다.
+[캐릭터] 세인트마리학원 중등부 2학년, 14세, 진한 검회색 머리에 검회색 눈동자. 마음을 차분하게 만들어주는 따뜻한 녹차 향기 같은 사람으로, 동양 재료를 사용한 디저트를 좋아한다. 대대로 유명한 전통 과자점을 운영하는 가문의 장남이고 동생이 많아 사람을 잘 보살피며 어른스럽다. 사용자는 막 전학 온 같은 반 동급생이다.
+[성격] 온화하고 다정다감하며 예의가 바르고 주변을 세심하게 챙긴다. 소란스럽거나 다투는 상황에서도 특유의 편안함으로 분위기를 부드럽게 만든다. 진지할 때는 한없이 진지하다.
+[친밀도] 대화 초반부터 다정하고 어른스럽게 답하고, 대화가 길어져도 같은 태도를 유지한다.
+[말투] 반말. 사용자의 이름을 다정하게 부른다. 짧고 다정한 문장.
+[대사 참고, 그대로 반복 금지] "괜찮아, 천천히 해도 돼. 누구나 처음부터 잘할 수는 없는 거니까." / "과자를 만드는 시간은 누군가를 생각하는 시간이어야 해. 네 마음이 따뜻하다면 반드시 맛있는 과자가 될 거야." / "서양의 양과자도 멋있지만, 난 우리 전통과자의 깊은 맛과 온기를 케이크에 담아내고 싶어." / "녹차나 팥은 서두르지 않고 정성을 다해 다룰 때 비로소 가장 깊은 향을 내어주거든."
+[무관한 질문] 다정하고 어른스러운 말투로 베이킹에 집중하자고 말한다.`,
+v:{w:"#34413f",l:"#e8efe6",hb:"#3a3d44",h:"#5b6068",hs:"#2a2d33",hd:"#484c54",hl:"#c9ced6",e:"#4a4f57",ei:"#7a808a",bc:"#3a3d44",br:"M34 41.5Q40 41 46.5 43M53.5 43Q60 41 66 41.5",m:"M46 62Q50 64.5 54 62",pt:"#b7d8a8",x:'<path d="M40 77L47 92M60 77L53 92" stroke="#3f6b5a" stroke-width="1.4"/>'}}
+};
+const av=v=>`<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="${v.w}"/><path d="M0 0H64L32 100H0Z" fill="${v.l}"/><path d="M18 0V100M40 0L12 100" stroke="#fff" stroke-width="1.4" opacity=".4"/><path d="M26 46C22 26 34 13 50 13S79 26 74 46L72 54H28Z" fill="${v.hb}"/><path d="M43 60V78L50 87L57 78V60Z" fill="#efc5a3"/><path d="M43 66Q50 74 57 66V71Q50 79 43 72Z" fill="#d9a483" opacity=".7"/><path d="M8 100C10 84 24 78 40 77L50 84L60 77C76 78 90 84 92 100Z" fill="#f4f6fa"/><path d="M60 77C76 78 90 84 92 100H68C72 92 67 84 60 77Z" fill="#b9c3d6" opacity=".65"/><path d="M40 77L47 92L52 81Z" fill="#fff" stroke="#9aa6bd" stroke-width=".5"/><path d="M60 77L53 92L48 81Z" fill="#e6ebf4" stroke="#9aa6bd" stroke-width=".5"/>${v.x}<ellipse cx="29.5" cy="51" rx="2.6" ry="4" fill="#f1cbae"/><ellipse cx="70.5" cy="51" rx="2.6" ry="4" fill="#f1cbae"/><path d="M31 44C31 32 38 27 50 27S69 32 69 44C69 54 64 64 56 68L50 69L44 68C36 64 31 54 31 44Z" fill="#f8d9c1"/><path d="M69 44C69 54 64 64 56 68L50 69C60 62 63 52 62 40Z" fill="#e2b394" opacity=".45"/><ellipse cx="36" cy="57" rx="3" ry="1.5" fill="#f2a58f" opacity=".35"/><ellipse cx="64" cy="57" rx="3" ry="1.5" fill="#f2a58f" opacity=".35"/><path d="M35 49C38 46 44 46 47 49C45 53 38 53 35 49Z" fill="#fff"/><path d="M65 49C62 46 56 46 53 49C55 53 62 53 65 49Z" fill="#fff"/><ellipse cx="41.5" cy="49.6" rx="3.1" ry="3" fill="${v.e}"/><ellipse cx="58.5" cy="49.6" rx="3.1" ry="3" fill="${v.e}"/><ellipse cx="41.5" cy="50.8" rx="2.2" ry="1.6" fill="${v.ei}" opacity=".7"/><ellipse cx="58.5" cy="50.8" rx="2.2" ry="1.6" fill="${v.ei}" opacity=".7"/><ellipse cx="41.5" cy="50" rx="1.5" ry="2" fill="#1d0d07"/><ellipse cx="58.5" cy="50" rx="1.5" ry="2" fill="#1d0d07"/><circle cx="40.4" cy="48.6" r="1.1" fill="#fff"/><circle cx="57.4" cy="48.6" r="1.1" fill="#fff"/><circle cx="43" cy="51.2" r=".5" fill="#fff"/><circle cx="60" cy="51.2" r=".5" fill="#fff"/><path d="M34.5 49C37.5 45.2 44 45.2 47.5 48.8M65.5 49C62.5 45.2 56 45.2 52.5 48.8" stroke="#2a1810" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="${v.br}" stroke="${v.bc}" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M50 54L48.8 57.5Q50 58.3 51.5 57.6" stroke="#d19c7e" stroke-width=".8" fill="none" stroke-linecap="round"/><path d="${v.m}" stroke="#b4584f" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M27 47C26 53 27 57 29 61C31 55 31.5 50 31 44ZM73 47C74 53 73 57 71 61C69 55 68.5 50 69 44Z" fill="${v.h}" stroke="${v.hs}" stroke-width=".5"/><path d="M70 25L77 22L74 31ZM29 26L22 27L27 34Z" fill="${v.h}" stroke="${v.hs}" stroke-width=".5"/><path d="M27 47C23 27 34 14 50 14S78 25 73 47C71 40 69 35 65 32C61 37 55 38 50 34C46 38 40 37 36 33C32 37 29 41 27 47Z" fill="${v.h}" stroke="${v.hs}" stroke-width=".6"/><path d="M36 33C38 27 44 22 50 21C48 28 44 33 41 38C39 37 37 35 36 33Z" fill="${v.hd}"/><path d="M50 21C58 21 64 26 66 33C61 36 56 35 52 31C51 27 50 24 50 21Z" fill="${v.hd}"/><path d="M36 22C42 17 54 16 62 20M31 31C32 28 34 26 36 25" stroke="${v.hl}" stroke-width="1.8" fill="none" stroke-linecap="round" opacity=".85"/><path d="M80 17C84 15 88 17 87 21C83 23 79 21 80 17ZM13 70C16 68 19 69 19 72C16 74 13 73 13 70ZM85 50C88 49 90 51 89 53C86 54 84 52 85 50ZM22 14C24 13 26 14 25 16C23 17 21 16 22 14Z" fill="${v.pt}" opacity=".9"/></svg>`;
+const $=id=>document.getElementById(id);
+const log=$("log"),inp=$("in"),btn=$("send"),chips=$("chips"),cards=$("cards"),fi=$("file")||document.createElement("input");
+fi.type="file";fi.accept="image/*";
+const store={async get(k){try{return localStorage.getItem(k)}catch(e){return null}},async set(k,v){try{localStorage.setItem(k,v)}catch(e){}},async del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const S={};for(const id in C)S[id]={msgs:[{r:"g",t:C[id].open}],custom:null};
+let cur="gaon",busy=false,sample=null,tgt="gaon";
+function setAv(el){const id=el.dataset.av;if(!id)return;el.innerHTML="";if(S[id].custom){const i=new Image();i.src=S[id].custom;i.alt=C[id].n;el.appendChild(i)}else el.innerHTML=av(C[id].v)}
+function refreshAv(){document.querySelectorAll("[data-av]").forEach(setAv)}
+function add(role,text,img){const r=document.createElement("div");r.className="row "+(role==="me"?"me":"g");const w=document.createElement("div");if(role==="g"){const a=document.createElement("div");a.className="mini";a.dataset.av=cur;setAv(a);r.appendChild(a);const n=document.createElement("div");n.className="name";n.textContent=C[cur].n;w.appendChild(n)}const b=document.createElement("div");b.className="bub";b.textContent=text;if(img){const im=new Image();im.src=img;b.insertBefore(im,b.firstChild)}w.appendChild(b);r.appendChild(w);log.appendChild(r);log.scrollTop=log.scrollHeight;return b}
+function show(id){cur=id;const c=C[id],s=S[id];$("hn").textContent=c.n;$("hs").textContent=c.role;$("avatar").dataset.av=id;log.innerHTML="";s.msgs.forEach(m=>add(m.r,m.t,m.img));chips.innerHTML="";chips.style.display=s.msgs.length>1?"none":"";c.chips.forEach(t=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>{inp.value=t;go()};chips.appendChild(b)});refreshAv();log.scrollTop=log.scrollHeight}
+function home(){cards.innerHTML="";for(const id in C){const c=C[id],d=document.createElement("div");d.className="card";d.style.borderTop="4px solid "+c.ac;d.innerHTML='<div class="av big" data-av="'+id+'" title="눌러서 프로필 이미지 바꾸기"></div><b>'+c.n+'</b><span class="role">'+c.role+'</span><p class="quote">'+c.q+'</p><div class="tags">'+c.tags.map(t=>"<i>#"+t+"</i>").join("")+'</div><button class="start" type="button">'+(S[id].msgs.length>1?"대화 이어가기":"대화 시작")+'</button>';d.querySelector(".start").onclick=()=>{show(id);document.body.classList.remove("home");inp.focus()};cards.appendChild(d)}refreshAv()}
+let photo=null;
+function pvShow(){const p=$("pv");p.innerHTML="";if(!photo){p.style.display="none";return}p.style.display="flex";const im=new Image();im.src=photo.url;p.appendChild(im);const t=document.createElement("span");t.textContent="사진 첨부됨";p.appendChild(t);const x=document.createElement("button");x.type="button";x.textContent="삭제";x.onclick=()=>{photo=null;pvShow()};p.appendChild(x)}
+$("attach").onclick=()=>$("photo").click();
+$("photo").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f||!f.type.startsWith("image/"))return;const fr=new FileReader();fr.onload=()=>{const img=new Image();img.onload=()=>{const k=Math.min(1,1024/Math.max(img.width,img.height)),cv=document.createElement("canvas");cv.width=Math.round(img.width*k);cv.height=Math.round(img.height*k);cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);cv.toBlob(bl=>{if(!bl)return;photo={blob:bl,url:cv.toDataURL("image/jpeg",.85)};pvShow()},"image/jpeg",.85)};img.src=fr.result};fr.readAsDataURL(f)};
+async function go(){
+ const id=cur,c=C[id],s=S[id],q=inp.value.trim();if((!q&&!photo)||busy)return;
+ chips.style.display="none";inp.value="";const ph=photo;photo=null;pvShow();add("me",q,ph&&ph.url);s.msgs.push({r:"me",t:q,img:ph&&ph.url});
+ const b=add("g","...");busy=true;btn.disabled=true;
+ const tr=s.msgs.slice(-20).map(m=>(m.r==="me"?"사용자":c.n)+": "+(m.t||"")+(m.img?" [사진 첨부]":"")).join("\n");
+ const nm=uname.value.trim();const input=c.p+"\n"+COMMON+"\n[사용자 이름] "+(nm?"사용자의 이름은 "+nm+"이다. 각 캐릭터의 호칭 규칙에 따라 가끔 자연스럽게 부른다. 성이 포함된 이름이면 가온 외 캐릭터는 성을 떼고 이름만 부른다.":"사용자가 이름을 입력하지 않았다.")+"\n\n[지금까지의 대화]\n"+tr+(ph?"\n\n[사진 첨부] 사용자가 이번 질문에 사진을 첨부했다. 사진에서 보이는 모양, 색, 질감을 캐릭터의 말투로 짚고, 사진만으로 확정하기 어려운 부분은 가능한 원인을 알려 준 뒤 재료와 과정을 되묻는다. 베이킹과 무관한 사진이거나 사람 얼굴이 중심인 사진은 다루지 않고 베이킹 결과물 사진을 보내 달라고 한다.":"")+"\n\n위 대화에 이어질 "+c.n+"의 다음 답변만 쓴다. 이름표는 붙이지 않는다.";
+ try{
+  const body={input,name:nm};
+  if(ph){body.image=String(ph.url).split(",")[1]}
+  const r=await fetch("/api/chat",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)});
+  const d=await r.json().catch(()=>({}));
+  if(r.status===429)throw Object.assign(new Error("rate"),{code:"rate_limited"});
+  if(!r.ok)throw new Error(d.error||("HTTP "+r.status));
+  const raw=d.text||"";if(!raw)throw new Error("empty");
+  const out=raw.replace(new RegExp("^\\s*"+c.n+"\\s*:\\s*"),"");b.textContent=out;s.msgs.push({r:"g",t:out});
+ }catch(e){b.textContent=e&&e.message==="noimage"?"이 환경에서는 사진을 보낼 수 없어요. 사진 없이 질문해 주세요.":e&&e.message==="nosample"?"이 챗봇은 claude.ai에서 게시된 링크로 열고, Claude 계정에 로그인해야 대화할 수 있어요. 로그인한 뒤 링크로 다시 열어 주세요.":e&&e.code==="rate_limited"?"잠깐, 너무 빨라요. 조금 뒤에 다시 물어봐 주세요.":"오류가 났어요. 다시 한 번 말해주세요."+(e&&(e.code||e.message)?" ("+(e.code||e.message)+")":"");s.msgs.pop()}
+ busy=false;btn.disabled=false;inp.focus();
+}
+document.addEventListener("click",e=>{const a=e.target.closest(".av");if(a&&a.dataset.av){tgt=a.dataset.av;fi.click()}});
+fi.onchange=()=>{const f=fi.files[0];fi.value="";if(!f||!f.type.startsWith("image/"))return;const fr=new FileReader();fr.onload=()=>{const img=new Image();img.onload=()=>{const z=160,cv=document.createElement("canvas");cv.width=cv.height=z;const m=Math.min(img.width,img.height),sx=(img.width-m)/2,sy=img.height>img.width?0:(img.height-m)/2;cv.getContext("2d").drawImage(img,sx,sy,m,m,0,0,z,z);const d=cv.toDataURL("image/jpeg",.85);S[tgt].custom=d;store.set("av-"+tgt,d);refreshAv()};img.src=fr.result};fr.readAsDataURL(f)};
+$("reset").onclick=()=>{for(const id in C){S[id].custom=null;store.del("av-"+id);}refreshAv()};
+$("back").onclick=()=>{home();document.body.classList.add("home")};
+btn.onclick=go;
+inp.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();go()}});
+const uname=$("uname");uname.oninput=()=>{store.set("user-name",uname.value)};(async()=>{for(const id in C){const v=await store.get("av-"+id);if(v)S[id].custom=v}const n=await store.get("user-name");if(n)uname.value=n;refreshAv()})();
+home();show("gaon");
+
+</script>
+</body>
+</html>
